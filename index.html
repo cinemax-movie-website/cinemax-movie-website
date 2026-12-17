@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CineMax पर फिल्मों की जानकारी, रिव्यू, कलाकार, रेटिंग और आधिकारिक ट्रेलर लिंक खोजें।">
+<meta name="theme-color" content="#101018">
+<title>CineMax — Movie Guide</title>
+<style>
+:root{--bg:#0c0d14;--panel:#171925;--muted:#a9adbd;--text:#f6f7fb;--accent:#ffbd3d;--line:#2a2d3b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#27203a 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0c0d14ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--accent)}.logo span{color:white}
+nav{display:flex;gap:18px;flex:1}nav a{color:#d9dbea;text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
+.search{background:#202332;border:1px solid #35394a;border-radius:24px;padding:10px 14px;color:white;min-width:210px}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}
+.hero{padding:42px 34px;border:1px solid #393044;border-radius:24px;background:linear-gradient(110deg,#261b35ee,#151827e8),radial-gradient(circle at 80% 20%,#68472b,transparent 40%);min-height:250px;display:flex;align-items:center}
+.hero small{color:var(--accent);font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,54px);margin:12px 0}.hero p{color:#d0d2df;max-width:590px;line-height:1.6}.tag{display:inline-block;border:1px solid #5b5366;border-radius:20px;padding:7px 12px;color:#eee;font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:23px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:8px 13px;border-radius:20px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);color:#171717;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.movie{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.movie:hover{transform:translateY(-4px);border-color:#66512d}.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:22px;font-weight:800;background:linear-gradient(145deg,#39304d,#1c3340);color:#fff}.movie:nth-child(2) .poster{background:linear-gradient(145deg,#5a2b34,#25253e)}.movie:nth-child(3) .poster{background:linear-gradient(145deg,#344d4a,#1d263d)}.movie:nth-child(4) .poster{background:linear-gradient(145deg,#66502d,#29243c)}
+.info{padding:14px}.info h3{margin:0 0 7px;font-size:17px}.meta{color:var(--muted);font-size:12px}.info p{font-size:13px;color:#c5c8d5;line-height:1.5;min-height:39px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;border:0;border-radius:18px;padding:8px 12px;background:var(--accent);color:#161616;font-weight:bold;font-size:12px;cursor:pointer}.btn.secondary{background:#303447;color:white}
+.note{margin-top:30px;background:#171925;border:1px solid var(--line);padding:18px;border-radius:16px;color:#c9ccda;line-height:1.6;font-size:13px}.note strong{color:white}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:#9297aa;font-size:12px}
+.empty{display:none;color:var(--muted);padding:24px;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{order:3;flex-basis:100%}.search{flex:1;min-width:140px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr;gap:10px}.poster{height:145px;font-size:18px}.info{padding:11px}.hero{padding:28px 20px}.search{width:100%}.nav{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo">Cine<span>Max</span></div>
+<nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#about">About</a></nav>
+<input id="search" class="search" type="search" placeholder="फिल्म खोजें..." aria-label="फिल्म खोजें">
+</div></header>
+<main id="home">
+<section class="hero"><div><small>YOUR MOVIE GUIDE</small><h1>हर कहानी का अपना अंदाज़।</h1><p>नई और लोकप्रिय फिल्मों की जानकारी, रिव्यू, कलाकार और आधिकारिक ट्रेलर लिंक — सब एक जगह। अपनी अगली फिल्म खोजें।</p><span class="tag">Reviews · Movie details · Trailers</span></div></section>
+<section id="movies">
+<div class="section-head"><h2>Explore Movies</h2><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="action">Action</button><button class="filter" data-filter="drama">Drama</button><button class="filter" data-filter="comedy">Comedy</button></div></div>
+<div class="grid" id="grid">
+<article class="movie" data-genre="action"><div class="poster">THE LAST<br>MISSION</div><div class="info"><h3>The Last Mission</h3><div class="meta">Action · Sample title · 2026</div><p>एक काल्पनिक एक्शन कहानी की जानकारी और परिचय।</p><div class="actions"><a class="btn" href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener">Official trailers</a><button class="btn secondary details" data-title="The Last Mission" data-desc="यह डेमो वेबसाइट के लिए बनाया गया काल्पनिक फिल्म उदाहरण है।">Details</button></div></div></article>
+<article class="movie" data-genre="drama"><div class="poster">THE<br>JOURNEY</div><div class="info"><h3>The Journey</h3><div class="meta">Drama · Sample title · 2026</div><p>रिश्तों और सफर पर आधारित एक काल्पनिक कहानी।</p><div class="actions"><a class="btn" href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener">Official trailers</a><button class="btn secondary details" data-title="The Journey" data-desc="यह डेमो वेबसाइट के लिए बनाया गया काल्पनिक फिल्म उदाहरण है।">Details</button></div></div></article>
+<article class="movie" data-genre="comedy"><div class="poster">LAUGH<br>OUT LOUD</div><div class="info"><h3>Laugh Out Loud</h3><div class="meta">Comedy · Sample title · 2026</div><p>दोस्तों और मजेदार घटनाओं की एक हल्की-फुल्की कहानी।</p><div class="actions"><a class="btn" href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener">Official trailers</a><button class="btn secondary details" data-title="Laugh Out Loud" data-desc="यह डेमो वेबसाइट के लिए बनाया गया काल्पनिक फिल्म उदाहरण है।">Details</button></div></div></article>
+<article class="movie" data-genre="action"><div class="poster">SHADOW<br>CODE</div><div class="info"><h3>Shadow Code</h3><div class="meta">Action · Sample title · 2026</div><p>रहस्य और रोमांच से भरी एक काल्पनिक कहानी।</p><div class="actions"><a class="btn" href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener">Official trailers</a><button class="btn secondary details" data-title="Shadow Code" data-desc="यह डेमो वेबसाइट के लिए बनाया गया काल्पनिक फिल्म उदाहरण है।">Details</button></div></div></article>
+</div><div class="empty" id="empty">कोई फिल्म नहीं मिली। दूसरा नाम खोजें।</div>
+</section>
+<section class="note" id="about"><strong>About CineMax</strong><br>यह एक शुरुआती Movie Guide टेम्पलेट है। यहाँ अपनी ओरिजिनल फिल्म समीक्षाएँ, कलाकारों की जानकारी और आधिकारिक ट्रेलर लिंक जोड़ें। फिल्में या पोस्टर बिना अनुमति अपलोड न करें और किसी अनधिकृत डाउनलोड/स्ट्रीमिंग लिंक को साझा न करें।</section>
+</main>
+<footer>© 2026 CineMax · Movie information and reviews · All rights reserved</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.movie')], empty=document.getElementById('empty');
+let genre='all';
+function update(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let ok=(genre==='all'||c.dataset.genre===genre)&&c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',update);
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');genre=b.dataset.filter;update()}));
+document.querySelectorAll('.details').forEach(b=>b.addEventListener('click',()=>alert(b.dataset.title+'\\n\\n'+b.dataset.desc)));
+</script>
+</body></html>
